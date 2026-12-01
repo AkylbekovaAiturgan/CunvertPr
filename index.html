@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конвертер валют</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>">
+
+
+</head>
+<body>
+  <main class="card">
+    <h1 class="title"><span class="title__icon" aria-hidden="true">💱</span> Конвертер валют</h1>
+
+    <label class="label" for="amount">Сумма</label>
+    <div class="row">
+      <input class="field" id="amount" type="number" value="1" min="0" step="any" inputmode="decimal">
+      <select class="select" id="from" aria-label="Из валюты"></select>
+    </div>
+
+    <button class="swap" id="swap" type="button" aria-label="Поменять валюты местами">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 4v16M3 16l4 4 4-4"/>
+        <path d="M17 20V4M13 8l4-4 4 4"/>
+      </svg>
+    </button>
+
+    <label class="label" for="result">Результат</label>
+    <div class="row">
+      <input class="field" id="result" type="number" min="0" step="any" inputmode="decimal">
+      <select class="select" id="to" aria-label="В валюту"></select>
+    </div>
+
+    <section class="summary" aria-live="polite">
+      <div class="summary__value" id="summaryValue">—</div>
+      <div class="summary__text" id="summaryText"></div>
+    </section>
+
+    <p class="rate" id="rate">Загрузка курса…</p>
+    <p class="updated" id="updated"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

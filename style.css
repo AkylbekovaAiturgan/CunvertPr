@@ -1,0 +1,259 @@
+:root {
+  --accent: #8080ff;
+  --blue: #4f80ff;
+  --text: #555;
+  --muted: #8a8a8a;
+  --border: #cfcfcf;
+  --panel: #f0f0f0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #9aa0ff 0%, #8a7fdc 45%, #7b54b4 100%);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--text);
+}
+
+.card {
+  width: 100%;
+  max-width: 498px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 24px 38px 28px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.title__icon { font-size: 26px; filter: grayscale(1); opacity: .8; }
+
+.label {
+  display: block;
+  margin: 0 0 8px 5px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 112px;
+  gap: 20px;
+}
+
+/* Строки с полями ввода: селект вынесен в отдельную строку */
+.row.row--single { grid-template-columns: 1fr; }
+
+.field {
+  width: 100%;
+  height: 54px;
+  padding: 0 18px 0 22px;
+  font: 500 20px/1 "Inter", sans-serif;
+  color: #000;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(128, 128, 255, .18);
+}
+
+.select {
+  width: 100%;
+  height: 54px;
+  padding: 0 34px 0 14px;
+  font: 500 20px/1 "Inter", sans-serif;
+  color: #000;
+  border: 0;
+  border-radius: 14px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ddd;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18'%3E%3Cpath d='M6 0L11 7H1zM6 18L1 11h10z' fill='%23000'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #d6d6d6 0%, #efefef 100%);
+  background-repeat: no-repeat;
+  background-position: right 14px center, 0 0;
+  background-size: 12px 18px, 100% 100%;
+  transition: box-shadow .15s;
+}
+.select:focus-visible { box-shadow: 0 0 0 4px rgba(128, 128, 255, .3); }
+
+.swap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 26px auto 14px;
+  padding: 0;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .3s ease, filter .15s;
+}
+.swap:hover { filter: brightness(1.06); }
+.swap:active { transform: rotate(180deg); }
+.swap:focus-visible { outline: 3px solid rgba(128, 128, 255, .45); outline-offset: 3px; }
+
+/* Строка выбора валют: Из ⇄ В */
+.currency-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.currency-row .swap { margin: 0; width: 46px; height: 46px; }
+.currency-row .select { height: 50px; font-size: 18px; }
+
+/* Быстрые суммы — отдельная строка */
+.quick-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.quick-amount-btn {
+  padding: 8px 4px;
+  border-radius: 999px;
+  border: 1px solid #d8dde6;
+  background: #f4f6fb;
+  color: #2d3139;
+  font: 500 14px/1 "Inter", sans-serif;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .15s;
+}
+.quick-amount-btn:hover {
+  background: #797ef6;
+  border-color: #797ef6;
+  color: #fff;
+  transform: translateY(-1px);
+}
+.quick-amount-btn:active { transform: translateY(0); }
+
+/* Одна кнопка «Копировать» под результатом */
+.copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 16px/1 "Inter", sans-serif;
+  cursor: pointer;
+  transition: background-color .2s, transform .15s, filter .15s;
+}
+.copy-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.copy-btn:active { transform: translateY(0); }
+.copy-btn:focus-visible { outline: 3px solid rgba(128, 128, 255, .45); outline-offset: 3px; }
+.copy-btn.is-copied { background: #16a34a; }
+
+.summary {
+  margin-top: 30px;
+  padding: 18px 16px 20px;
+  text-align: center;
+  background: var(--panel);
+  border-radius: 24px;
+}
+.summary__value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+.summary__text { margin-top: 4px; font-size: 15px; color: var(--muted); }
+
+.rate {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+.updated {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #999;
+}
+.rate.is-error { color: #d9534f; }
+
+/* Сравнение с несколькими валютами */
+.multi-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.compare-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f4f6fb;
+  border: 1px solid #e6eaf2;
+  font-size: 13px;
+  transition: border-color .2s, transform .15s;
+}
+.compare-item:hover { border-color: #c7d0e2; transform: translateY(-1px); }
+.compare-code { color: #2d3139; font-weight: 600; }
+.compare-value { color: #4b5563; font-weight: 500; overflow-wrap: anywhere; text-align: right; }
+
+#summaryValue,
+.summary-value { overflow-wrap: anywhere; }
+
+/* Адаптив: телефоны */
+@media (max-width: 480px) {
+  body { padding: 12px; }
+  .card { padding: 20px 16px 22px; border-radius: 22px; }
+  .title { font-size: 24px; }
+  .label { font-size: 16px; }
+  .row { grid-template-columns: 1fr 104px; gap: 12px; }
+  .field { height: 50px; font-size: 18px; }
+  .currency-row { gap: 8px; }
+  .currency-row .select { height: 46px; font-size: 16px; padding: 0 28px 0 10px; }
+  .currency-row .swap { width: 40px; height: 40px; }
+  .quick-amounts { gap: 6px; }
+  .quick-amount-btn { font-size: 13px; padding: 8px 2px; }
+  .summary { margin-top: 22px; }
+  .summary__value { font-size: 26px; }
+  .multi-compare { grid-template-columns: 1fr; }
+}
+
+/* Адаптив: очень узкие экраны */
+@media (max-width: 340px) {
+  .quick-amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
