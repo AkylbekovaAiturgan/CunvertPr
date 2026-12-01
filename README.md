@@ -102,6 +102,3 @@ const data = await res.json();
 
 ---
 
-<p align="center">
-  Сделано с 💜 · <a href="https://github.com/akylbekovaaiturgan">akylbekovaaiturgan</a>
-</p>
