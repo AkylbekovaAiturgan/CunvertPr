@@ -1,7 +1,4 @@
-[README (2).md](https://github.com/user-attachments/files/35688362/README.2.md)
-Локально: скачайте проект и откройте index.html в браузере. Для работы кнопки копирования лучше использовать локальный сервер (например, расширение Live Server в VS Code) или GitHub Pages.
 
-Развёртывание на GitHub Pages: Settings → Pages → Branch: main → / (root) → Save.
 <h1 align="center">💱 Конвертер валют</h1>
 
 <p align="center">
